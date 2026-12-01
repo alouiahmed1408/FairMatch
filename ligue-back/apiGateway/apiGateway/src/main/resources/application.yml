@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: apigateway
+
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: ligueManagement
+              uri: lb://ligueManagement
+              predicates:
+              - Path=/api1/**
+
+            - id: equipeManagement
+              uri: lb://equipeManagement
+              predicates:
+              - Path=/api2/**
+
+            - id: JoueurManagement
+              uri: lb://JoueurManagement
+              predicates:
+                - Path=/api3/**
+
+            - id: MatchManagement
+              uri: lb://MatchManagement
+              predicates:
+                - Path=/api4/**
+
+            - id: SanctionManagement
+              uri: lb://SanctionManagement
+              predicates:
+                - Path=/api5/**
+
+server:
+  port: 9990
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8765/eureka

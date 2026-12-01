@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: JoueurManagement
+server:
+  port: 0
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URI:http://localhost:8765/eureka}
+  instance:
+    instance-id: JoueurManagement
